@@ -11,20 +11,20 @@ jobs:
     steps:
       - uses: actions/checkout@v3  # Клонирует код из репозитория
 
-      - name: Установка зависимостей 📦
+      - name: ✅ Установка зависимостей 📦
         run: npm ci
  
-      - name: Линтинг 🔍
+      - name: ✅ Линтинг 🔍
         run: npm run lint
  
-      - name: Запуск тестов 🧪
+      - name: ✅ Запуск тестов 🧪
         run: npm run test
 
-      - name: Сборка 🐳
+      - name: ✅ Сборка 🐳
         run: docker build -t ${{ secrets.DOCKER_USER }}/devops-node-starter:${{github.sha}} .
 
-      - name: Логин в Docker Hub 🔐 
+      - name: ✅ Логин в Docker Hub 🔐 
         run: echo "${{ secrets.DOCKER_PASS }}" | docker login -u ${{ secrets.DOCKER_USER }} --password-stdin
 
-      - name: Публикация Docker-образа 🚀
+      - name: ✅ Публикация Docker-образа 🚀
         run: docker push ${{ secrets.DOCKER_USER }}/my-node-app:${{ github.sha }}
