@@ -7,7 +7,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest  # Используем GitHub-hosted runner с Ubuntu
-    
+
     steps:
       - uses: actions/checkout@v3  # Клонирует код из репозитория
 
@@ -19,3 +19,8 @@ jobs:
  
       - name: Запуск тестов
         run: npm run test
+
+      - name: Сборка
+        run: docker build -t ${{ secrets.DOCKER_USER }}/devops-node-starter:${{github.sha}} .
+
+      
