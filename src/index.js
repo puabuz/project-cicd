@@ -4,7 +4,7 @@ const app = express();
 const PORT = process.env.PORT || 4545;
 
 app.get('/', (req, res) => {
-  res.send('Hello from CI/CD! 🚀');
+  res.send('Hello from CI/CD! 🚀 Привет лунатикам');
 });
 
 app.get('/ping', (req, res) => {
