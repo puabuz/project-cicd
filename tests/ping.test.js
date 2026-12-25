@@ -8,7 +8,9 @@ describe('GET /ping', () => {
     //  throw new Error('Node < 24 version')
     //}
     console.log('-------------------------------')
+    console.log('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
     console.log(process.version.startsWith('v24'))
+    console.log('-------------------------------')
     const res = await request(app).get('/ping');
     expect(res.statusCode).toBe(200);
     expect(res.body.message).toBe('pong');
