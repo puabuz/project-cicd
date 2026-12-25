@@ -8,7 +8,7 @@ describe('GET /ping', () => {
     //  throw new Error('Node < 24 version')
     //}
     console.log('-------------------------------')
-    console.log('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
+    console.log('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
     console.log(process.version.startsWith('v24'))
     console.log('-------------------------------')
     const res = await request(app).get('/ping');
