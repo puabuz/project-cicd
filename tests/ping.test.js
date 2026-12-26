@@ -4,13 +4,9 @@ import app from '../src/index__.js';
  
 describe('GET /ping', () => {
   it('should return pong', async () => {
-    //if(process.version.startsWith('v24')){
-    //  throw new Error('Node < 24 version')
-    //}
-    console.log('-------------------------------')
-    console.log('XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX')
-    console.log(process.version.startsWith('v24'))
-    console.log('-------------------------------')
+    if(process.version.startsWith('v24')){
+     throw new Error('Node < 24 version')
+    }
     const res = await request(app).get('/ping');
     expect(res.statusCode).toBe(200);
     expect(res.body.message).toBe('pong');
